@@ -1,0 +1,45 @@
+//Name: Kritisha Thapa Class: BIT P (116245)
+//Question no:8
+interface Discountable {
+    void applyDiscount(double percentage);
+}
+
+class Electronics implements Discountable {
+    private String name;
+    private double price;
+
+    public Electronics(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    @Override
+    public void applyDiscount(double percentage) {
+        if (percentage > 0 && percentage <= 100) {
+            price -= price * percentage / 100;
+        }
+    }
+
+    public void showProduct() {
+        System.out.printf("%s -> Rs. %.2f%n", name, price);
+    }
+}
+
+public class ProductInventory {
+    public static void main(String[] args) {
+        Electronics[] inventory = {
+                new Electronics("Iphone", 25000),
+                new Electronics("Keyboard", 5500),
+                new Electronics("Washing Machine", 10000)
+        };
+
+        for (Electronics item : inventory) {
+            item.applyDiscount(10.0);
+        }
+
+        System.out.println("Inventory after 10% discount:");
+        for (Electronics item : inventory) {
+            item.showProduct();
+        }
+    }
+}

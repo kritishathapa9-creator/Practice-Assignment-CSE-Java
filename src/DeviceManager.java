@@ -1,0 +1,50 @@
+//Name: Kritisha Thapa Class: BIT P (116245)
+//Question no:5
+abstract class ElectronicDevice {
+    private String model;
+
+    public ElectronicDevice(String model) {
+        this.model = model;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public abstract void powerOn();
+}
+
+class Printer extends ElectronicDevice {
+    public Printer(String model) {
+        super(model);
+    }
+
+    @Override
+    public void powerOn() {
+        System.out.println("Printer " + getModel() + " is warming up.");
+    }
+}
+
+class Scanner extends ElectronicDevice {
+    public Scanner(String model) {
+        super(model);
+    }
+
+    @Override
+    public void powerOn() {
+        System.out.println("Scanner " + getModel() + " is ready to scan.");
+    }
+}
+
+public class DeviceManager {
+    public static void main(String[] args) {
+        ElectronicDevice[] devices = {
+                new Printer("HP-LaserJet"),
+                new Scanner("Canon-ScanPro")
+        };
+
+        for (ElectronicDevice device : devices) {
+            device.powerOn();
+        }
+    }
+}
